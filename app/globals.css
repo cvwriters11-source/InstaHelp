@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+:root {
+  --brand-red: #e53945;
+  --brand-black: #000000;
+  --brand-white: #ffffff;
+  --brand-gray: #2d2d2d;
+  --brand-muted: #a0a0a0;
+  --plan-basic: #4caf50;
+  --plan-standard: #1976d2;
+  --plan-premium: #7b1fa2;
+  --background: #000000;
+  --foreground: #ffffff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-brand-red: var(--brand-red);
+  --color-brand-black: var(--brand-black);
+  --color-brand-white: var(--brand-white);
+  --color-brand-gray: var(--brand-gray);
+  --color-brand-muted: var(--brand-muted);
+  --color-plan-basic: var(--plan-basic);
+  --color-plan-standard: var(--plan-standard);
+  --color-plan-premium: var(--plan-premium);
+  --font-sans: var(--font-montserrat);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-montserrat), system-ui, sans-serif;
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 0 rgba(229, 57, 69, 0.55),
+      0 0 40px 8px rgba(229, 57, 69, 0.35);
+  }
+  50% {
+    box-shadow:
+      0 0 0 14px rgba(229, 57, 69, 0),
+      0 0 56px 14px rgba(229, 57, 69, 0.5);
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-hero-in {
+  animation: hero-in 0.8s ease-out both;
+}
+
+.animate-hero-in-delay {
+  animation: hero-in 0.9s ease-out 0.15s both;
+}
+
+.animate-hero-in-delay-2 {
+  animation: hero-in 0.9s ease-out 0.3s both;
+}
+
+.emergency-glow {
+  animation: pulse-glow 2.4s ease-in-out infinite;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
